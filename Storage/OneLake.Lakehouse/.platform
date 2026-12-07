@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "OneLake"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5a1c76ab-a889-b556-46b5-f5f7a2aab488"
+  }
+}
