@@ -4,17 +4,16 @@
 
 # META {
 # META   "kernel_info": {
-# META     "name": "jupyter",
-# META     "jupyter_kernel_name": "python3.12"
+# META     "name": "synapse_pyspark"
 # META   },
 # META   "dependencies": {
 # META     "lakehouse": {
-# META       "default_lakehouse": "a2aab488-f5f7-46b5-b556-a8895a1c76ab",
-# META       "default_lakehouse_name": "OneLake",
-# META       "default_lakehouse_workspace_id": "848f1d10-6fbc-4bc2-9eee-8ac511ac4678",
+# META       "default_lakehouse": "0ac81e44-a3ac-4466-8212-fe6984a0d2fd",
+# META       "default_lakehouse_name": "onelake",
+# META       "default_lakehouse_workspace_id": "29d81334-e21e-4a83-951c-7b220f7dfcf1",
 # META       "known_lakehouses": [
 # META         {
-# META           "id": "a2aab488-f5f7-46b5-b556-a8895a1c76ab"
+# META           "id": "0ac81e44-a3ac-4466-8212-fe6984a0d2fd"
 # META         }
 # META       ]
 # META     }
@@ -27,7 +26,7 @@
 import pandas as pd
 
 # OneLake file path
-file_path = "abfss://Dev@onelake.dfs.fabric.microsoft.com/OneLake.Lakehouse/Files/world_cup_results.xlsx"
+file_path = "abfss://prod@onelake.dfs.fabric.microsoft.com/onelake.Lakehouse/Files/world_cup_results.xlsx"
 
 # Read Excel file
 df = pd.read_excel(file_path)
@@ -49,7 +48,7 @@ print(f"Columns: {df.shape[1]}")
 
 # META {
 # META   "language": "python",
-# META   "language_group": "jupyter_python"
+# META   "language_group": "synapse_pyspark"
 # META }
 
 # CELL ********************
@@ -71,7 +70,7 @@ print("Parquet file created successfully")
 
 # META {
 # META   "language": "python",
-# META   "language_group": "jupyter_python"
+# META   "language_group": "synapse_pyspark"
 # META }
 
 # CELL ********************
@@ -144,7 +143,7 @@ else:
 
 # META {
 # META   "language": "python",
-# META   "language_group": "jupyter_python"
+# META   "language_group": "synapse_pyspark"
 # META }
 
 # CELL ********************
@@ -171,5 +170,70 @@ else:
 
 # META {
 # META   "language": "python",
-# META   "language_group": "jupyter_python"
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+from pyspark.sql import SparkSession
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+SparkSession.builder.getOrCreate()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+bronze_path = f"abfss://prod@onelake.dfs.fabric.microsoft.com/onelake.Lakehouse/Files/world_cup_results.xlsx"
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+df = spark.read.format("excel").load(bronze_path)
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+display(df)
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
 # META }
