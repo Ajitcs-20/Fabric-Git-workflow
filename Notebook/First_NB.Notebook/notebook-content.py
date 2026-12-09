@@ -163,7 +163,7 @@ else:
 #   else:
 #     print(f"Not found (already clean): {file_path}")
 
-# print("Reset complete. Ready for a fresh incremental run.")
+print("Reset complete. Ready for a fresh incremental run.")
 
 
 # METADATA ********************
